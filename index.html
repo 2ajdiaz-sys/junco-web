@@ -351,7 +351,17 @@ f.addEventListener('submit',async e=>{e.preventDefault();const v=id=>document.ge
 if(!v('n')||!v('b')||!v('c')||!document.getElementById('rgpd').checked){err.style.display='block';ok.style.display='none';return}
 if(v('hp'))return;err.style.display='none';const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Enviando…';
 const necesita=[...chips.querySelectorAll('.chip[aria-pressed=true]')].map(c=>c.textContent).join(', ')||'Sin marcar';
-try{const r=await fetch('https://formsubmit.co/ajax/'+EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Nueva solicitud desde la web: '+v('b'),_template:'table',_captcha:'false',Nombre:v('n'),Negocio:v('b'),Contacto:v('c'),Necesita:necesita,Mensaje:v('m')})});
+const fecha=new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+const prompt=['ENCARGO NUEVO PARA LA AGENCIA JUNCO (desde el formulario de la web, '+fecha+')','',
+'Cliente: '+v('n'),'Negocio: '+v('b'),'Contacto: '+v('c'),'Lo que pide: '+necesita,'Lo que cuenta: '+(v('m')||'(no ha escrito nada más)'),'',
+'Director: reparte el trabajo entre los agentes que hagan falta y sigue estos pasos.',
+'1. Investigación: busca el negocio por su nombre en Sevilla y dime en qué sector está, si tiene web, cómo va y qué redes usa. Si no lo encuentras, dilo y no te lo inventes.',
+'2. Diagnóstico: en 3 o 4 puntos, qué le falta para conseguir más clientes.',
+'3. Propuesta: elige los servicios de Junco que encajan con lo que pide (web, contenido mensual, redes y anuncios, agente de IA) con los precios de nuestra tarifa, y explica por qué en una frase cada uno. Si ha marcado «Todavía no lo sé», recomiéndale el punto de partida.',
+'4. Primer mensaje: escríbeme el WhatsApp o email para responderle hoy, cercano, corto y con una pregunta para concertar una llamada.',
+'5. Preparación: si pide web, el esquema de las secciones; si pide contenido, 3 ideas de reels; si pide un agente de IA, qué atendería y en qué canal.',
+'','Reglas: no inventes datos, reseñas ni cifras del cliente. Todo queda en borrador hasta que yo lo apruebe.'].join('\n');
+try{const r=await fetch('https://formsubmit.co/ajax/'+EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Nueva solicitud desde la web: '+v('b'),_template:'table',_captcha:'false',Nombre:v('n'),Negocio:v('b'),Contacto:v('c'),Necesita:necesita,Mensaje:v('m'),'Prompt para la agencia (copiar y pegar en Junco HQ)':prompt})});
 if(!r.ok)throw 0;ok.textContent='Gracias, te respondemos en menos de 24 horas.';ok.style.display='block';f.reset();chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'))}
 catch(_){ok.style.display='none';err.textContent='No se pudo enviar. Escríbenos por WhatsApp o a '+EMAIL+'.';err.style.display='block'}
 finally{btn.disabled=false;btn.textContent='Enviar'}});
