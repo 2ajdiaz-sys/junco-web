@@ -362,7 +362,7 @@ const prompt=['ENCARGO NUEVO PARA LA AGENCIA JUNCO (desde el formulario de la we
 '5. Preparación: si pide web, el esquema de las secciones; si pide contenido, 3 ideas de reels; si pide un agente de IA, qué atendería y en qué canal.',
 '','Reglas: no inventes datos, reseñas ni cifras del cliente. Todo queda en borrador hasta que yo lo apruebe.'].join('\n');
 try{const r=await fetch('https://formsubmit.co/ajax/'+EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Nueva solicitud desde la web: '+v('b'),_template:'table',_captcha:'false',Nombre:v('n'),Negocio:v('b'),Contacto:v('c'),Necesita:necesita,Mensaje:v('m'),'Prompt para la agencia (copiar y pegar en Junco HQ)':prompt})});
-if(!r.ok)throw 0;ok.textContent='Gracias, te respondemos en menos de 24 horas.';ok.style.display='block';f.reset();chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'))}
+const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)!=='true'){console.warn('FormSubmit:',j);throw 0}ok.textContent='Gracias, te respondemos en menos de 24 horas.';ok.style.display='block';f.reset();chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'))}
 catch(_){ok.style.display='none';err.textContent='No se pudo enviar. Escríbenos por WhatsApp o a '+EMAIL+'.';err.style.display='block'}
 finally{btn.disabled=false;btn.textContent='Enviar'}});
 f.addEventListener('input',()=>{err.style.display='none'});
