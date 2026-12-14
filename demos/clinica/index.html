@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velarde · Fisioterapia en Nervión — Demo de Junco Estudio</title>
+<meta name="description" content="Web de demostración de Junco Estudio para una clínica. Negocio ficticio.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4F6F5">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="f/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Manrope";src:url(f/manrope-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Manrope";src:url(f/manrope-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Manrope";src:url(f/manrope-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{--bg:#F4F6F5;--card:#FFFFFF;--soft:#E6EEEC;--line:#DCE4E2;--ink:#0E2427;--mut:#4F6467;--pri:#0D5C58;--pri2:#0A4744;--hl:#CFE8E2;
+--f:"Manrope",system-ui,sans-serif;--max:1240px;--gut:clamp(16px,3.5vw,40px);--r:18px;--sec:clamp(72px,10vw,136px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:clip;background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--f);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.lab{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 var(--f);color:var(--pri);background:var(--hl);padding:8px 12px;border-radius:99px}
+h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1.02}
+h2{font-size:clamp(36px,4.6vw,60px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:12px;background:var(--pri);color:#fff;font:600 16px/1 var(--f);text-decoration:none;border:0;cursor:pointer;transition:background .25s,transform .25s}
+.btn:hover{background:var(--pri2);transform:translateY(-1px)}
+.btn2{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:600 16px/1 var(--f);text-decoration:none;transition:border-color .25s}
+.btn2:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid #6FB7AE;outline-offset:2px}
+.demo{background:var(--ink);color:#C9D6D4;font:400 13px/1.4 var(--f);text-align:center;padding:9px 16px}
+.demo a{color:#9FDCD1}
+.nav{position:sticky;top:0;z-index:20;background:rgba(244,246,245,.86);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.sc{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font:800 21px/1 var(--f);letter-spacing:-.03em;text-decoration:none}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--pri);position:relative}
+.logo i::after{content:"";position:absolute;left:7px;top:5px;width:12px;height:16px;border:3px solid #fff;border-top:0;border-radius:0 0 8px 8px}
+.logo small{font:400 14px/1 var(--f);color:var(--mut);letter-spacing:0}
+.nav nav{display:flex;gap:30px;align-items:center;font-size:15px;font-weight:600}
+.nav nav a:not(.btn){text-decoration:none;color:var(--mut)}.nav nav a:not(.btn):hover{color:var(--ink)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+/* hero bento */
+.hero{padding:clamp(24px,4vw,48px) 0 0}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(120px,auto);gap:16px}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,2.6vw,36px);position:relative;overflow:hidden}
+.c-main{grid-column:1/8;grid-row:span 3;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.c-main h1{font-size:clamp(46px,6.6vw,92px);margin:22px 0 22px}
+.c-main h1 span{color:var(--pri)}
+.c-main p{color:var(--mut);max-width:30em;font-size:clamp(17px,1.4vw,19px)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.c-main .micro{margin-top:14px;font-size:14px;color:var(--mut);display:flex;align-items:center;gap:8px}
+.micro::before{content:"";width:8px;height:8px;border-radius:50%;background:#2FA36B;box-shadow:0 0 0 4px rgba(47,163,107,.18)}
+.c-photo{grid-column:8/13;grid-row:span 2;padding:0;min-height:340px;background:
+ radial-gradient(45% 55% at 62% 48%,#F2E5D8,#E2CDB9 45%,transparent 70%),
+ radial-gradient(60% 50% at 30% 80%,#B9D7D0,transparent 70%),
+ linear-gradient(160deg,#DDEBE7,#C3DAD4)}
+.c-photo .grain,.ph .grain{position:absolute;inset:0;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cap{position:absolute;left:16px;bottom:16px;font:600 12px/1 var(--f);background:rgba(255,255,255,.85);backdrop-filter:blur(6px);padding:8px 12px;border-radius:99px;color:var(--mut)}
+.c-hours{grid-column:8/11}
+.c-rate{grid-column:11/13;background:var(--pri);color:#fff;border-color:var(--pri)}
+.c-hours small,.c-rate small{font-size:13px;font-weight:600;color:var(--mut);display:block}
+.c-rate small{color:#B7DCD6}
+.c-hours b{display:block;font:800 30px/1.1 var(--f);letter-spacing:-.03em;margin:10px 0 4px}
+.c-hours span{font-size:14px;color:var(--mut)}
+.c-rate b{display:block;font:800 44px/1 var(--f);letter-spacing:-.04em;margin:10px 0 6px}
+.c-rate span{font-size:13px;color:#B7DCD6}
+.strip{display:flex;gap:16px 40px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:28px 4px 0;color:var(--mut);font-size:15px;font-weight:600}
+.strip span{display:flex;gap:10px;align-items:center}
+.strip svg{color:var(--pri)}
+/* beneficios */
+section{padding:var(--sec) 0}
+.head{display:grid;grid-template-columns:5fr 7fr;gap:24px 64px;align-items:end;margin-bottom:56px}
+.head h2{margin-top:18px}
+.head p{color:var(--mut);max-width:34em}
+.benef{display:grid;grid-template-columns:4fr 4fr 4fr;gap:16px}
+.benef .cell{display:flex;flex-direction:column;gap:14px;min-height:300px}
+.benef .num{font:800 14px/1 var(--f);color:var(--pri)}
+.benef h3{font-size:28px;margin-top:auto}
+.benef p{color:var(--mut);font-size:16px}
+.benef .big{background:var(--ink);color:#fff;border-color:var(--ink)}
+.benef .big .n{font:800 clamp(80px,9vw,128px)/.9 var(--f);letter-spacing:-.06em;color:#9FDCD1}
+.benef .big p{color:#B9C8C6}.benef .big .num{color:#9FDCD1}
+/* tratamientos */
+.trat{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.list{border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:64px 1fr 220px 120px;gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line);transition:background .25s,padding .25s}
+.item:hover{background:var(--bg);padding-left:12px;padding-right:12px}
+.item .i{font:800 14px/1 var(--f);color:var(--pri)}
+.item h3{font-size:26px;letter-spacing:-.03em}
+.item p{font-size:15px;color:var(--mut);margin-top:4px}
+.item .t{font-size:15px;color:var(--mut);font-weight:600}
+.item .p{font:800 24px/1 var(--f);text-align:right;letter-spacing:-.03em}
+.item .p small{display:block;font:600 12px/1.4 var(--f);color:var(--mut);letter-spacing:0}
+.mid{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:40px;background:var(--hl);border-radius:var(--r);padding:28px 32px}
+.mid b{font:800 24px/1.2 var(--f);letter-spacing:-.03em}
+.mid span{display:block;font-size:15px;color:var(--mut);margin-top:4px}
+/* pasos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.steps .cell{min-height:240px}
+.steps .cell::before{counter-increment:s;content:"0" counter(s);display:block;font:800 56px/1 var(--f);letter-spacing:-.05em;color:var(--hl);margin-bottom:40px}
+.steps h3{font-size:24px;margin-bottom:10px}
+.steps p{color:var(--mut);font-size:16px}
+.ph{position:relative;border-radius:var(--r);overflow:hidden;min-height:420px;margin-top:16px;background:
+ radial-gradient(35% 50% at 30% 55%,#EFE3D6,#DCC8B4 50%,transparent 75%),
+ radial-gradient(35% 50% at 72% 45%,#D4E6E1,transparent 70%),
+ linear-gradient(120deg,#E9F0EE,#CFE1DC)}
+/* reseñas */
+.quotes{display:grid;grid-template-columns:7fr 5fr;gap:16px}
+.quotes .cell{display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.quotes p{font:600 clamp(20px,2vw,26px)/1.35 var(--f);letter-spacing:-.02em}
+.quotes .stack{display:grid;gap:16px}
+.quotes .stack p{font-size:19px}
+.qf{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut);font-weight:600}
+.tag{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--soft);padding:5px 9px;border-radius:6px}
+.stars{color:#E3A008;letter-spacing:2px;font-size:16px}
+/* faq */
+.faq{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:start}
+.faq .head{display:block;margin:0;position:sticky;top:100px}
+.faq .head p{margin-top:18px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;transition:border-color .25s}
+details[open]{border-color:var(--pri)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 24px;font:600 18px/1.35 var(--f)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:var(--hl) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M5 1v8M1 5h8' stroke='%230D5C58' stroke-width='1.8'/%3E%3C/svg%3E") center no-repeat;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 24px 22px;color:var(--mut);font-size:16px}
+/* cita */
+.cita{background:var(--ink);color:#fff;border-radius:28px;padding:clamp(28px,5vw,72px);display:grid;grid-template-columns:6fr 5fr;gap:clamp(32px,5vw,72px);position:relative;overflow:hidden}
+.cita::before{content:"";position:absolute;right:-20%;top:-40%;width:70%;height:120%;background:radial-gradient(closest-side,rgba(111,183,174,.28),transparent);pointer-events:none}
+.cita .lab{background:rgba(159,220,209,.14);color:#9FDCD1}
+.cita h2{font-size:clamp(40px,5.4vw,72px);margin:20px 0 20px}
+.cita>div>p{color:#B9C8C6;max-width:28em}
+.cinfo{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px;font-size:15px;color:#B9C8C6}
+.cinfo b{display:block;color:#fff;margin-bottom:6px}
+form{position:relative;background:#fff;color:var(--ink);border-radius:20px;padding:clamp(22px,3vw,36px);display:grid;gap:14px;align-content:start}
+form h3{font-size:26px;margin-bottom:4px}
+label{display:grid;gap:6px;font:600 14px/1 var(--f)}
+input,select{font:400 16px/1.3 var(--f);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:13px 14px}
+input:focus,select:focus{outline:0;border-color:var(--pri);box-shadow:0 0 0 3px var(--hl)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;font:600 14px/1 var(--f);padding:10px 14px;border-radius:99px;border:1px solid var(--line);cursor:pointer}
+.chips input:checked+span{background:var(--pri);color:#fff;border-color:var(--pri)}
+.chips input:focus-visible+span{outline:3px solid #6FB7AE}
+form .btn{justify-content:center;width:100%;margin-top:6px}
+form small{font-size:13px;color:var(--mut);text-align:center}
+.ok{display:none;background:var(--hl);border-radius:10px;padding:14px;font-size:15px}
+footer{padding:40px 0 100px;font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sticky{display:none}
+/* movimiento */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .d1{transition-delay:.08s}.js .d2{transition-delay:.16s}.js .d3{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:980px){
+ .nav nav a:not(.btn){display:none}
+ .c-main,.c-photo{grid-column:1/13}
+ .c-hours{grid-column:1/8}.c-rate{grid-column:8/13}
+ .head,.faq,.cita,.quotes{grid-template-columns:1fr}
+ .faq{gap:32px}.faq .head{position:static}
+ .benef,.steps{grid-template-columns:1fr}
+ .benef .cell,.steps .cell{min-height:0}
+ .item{grid-template-columns:40px 1fr auto;gap:8px 16px}
+ .item .t{grid-column:2/3}
+ .item .p{grid-column:3/4;grid-row:1/3}
+}
+@media (max-width:600px){
+ body{font-size:17px}
+ .nav .btn{display:none}
+ .c-hours,.c-rate{grid-column:1/13}
+ .c-photo{min-height:260px}
+ .cinfo{grid-template-columns:1fr}
+ .strip{justify-content:flex-start}
+ .sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;justify-content:center;box-shadow:0 12px 30px rgba(14,36,39,.3)}
+ .ph{min-height:260px}
+}
+</style>
+</head>
+<body>
+<div class="demo">Web de demostración de <a href="https://www.juncoestudiosev.es/">Junco Estudio</a> · Velarde es una clínica ficticia · <a href="https://www.juncoestudiosev.es/#contacto">Quiero una web así →</a></div>
+<header class="nav" id="nav"><div class="wrap">
+ <a class="logo" href="#"><i aria-hidden="true"></i>Velarde <small>Fisioterapia</small></a>
+ <nav aria-label="Principal"><a href="#tratamientos">Tratamientos</a><a href="#como">Cómo trabajamos</a><a href="#opiniones">Opiniones</a><a href="#preguntas">Preguntas</a><a class="btn" href="#cita">Pedir cita</a></nav>
+</div></header>
+
+<main>
+<section class="hero" style="padding-bottom:0">
+ <div class="wrap">
+  <div class="bento">
+   <div class="cell c-main rv">
+    <div><span class="lab">Fisioterapia y readaptación · Nervión</span>
+    <h1>Vuelve a moverte <span>sin dolor.</span></h1>
+    <p>Sesiones de una hora, siempre con el mismo fisioterapeuta y un plan por escrito para que sepas qué hacer en casa entre visitas.</p></div>
+    <div><div class="acts"><a class="btn" href="#cita">Pedir cita esta semana <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></a><a class="btn2" href="#tratamientos">Ver tratamientos y precios</a></div>
+    <p class="micro">Huecos libres esta semana · respuesta en menos de 24 h</p></div>
+   </div>
+   <div class="cell c-photo rv d1" role="img" aria-label="Espacio para foto de la sala de tratamiento"><div class="grain"></div><span class="cap">Foto · sala de tratamiento</span></div>
+   <div class="cell c-hours rv d2"><small>Abierto hoy</small><b>8:00 – 21:00</b><span>Lunes a viernes · sábados 9:00 – 14:00</span></div>
+   <div class="cell c-rate rv d3"><small>Google</small><b>4,9</b><span>★★★★★ · ejemplo</span></div>
+  </div>
+  <div class="strip rv">
+   <span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" stroke="currentColor" stroke-width="2" fill="none"/></svg>Primera visita con valoración completa</span>
+   <span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" stroke="currentColor" stroke-width="2" fill="none"/></svg>Trabajamos con mutuas</span>
+   <span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" stroke="currentColor" stroke-width="2" fill="none"/></svg>A dos minutos del metro</span>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="head rv"><div><span class="lab">Por qué Velarde</span><h2>Menos sesiones, mejor explicadas.</h2></div><p>La mayoría de dolores mejoran antes cuando entiendes qué te pasa. Por eso cada sesión termina con tres ejercicios y una fecha para revisarlos.</p></div>
+  <div class="benef">
+   <div class="cell big rv"><span class="num">De media</span><div class="n">5</div><p>sesiones para notar mejoría clara en dolor de espalda y cuello. Dato de ejemplo.</p></div>
+   <div class="cell rv d1"><span class="num">01</span><h3>Una hora entera contigo</h3><p>Nada de tres pacientes a la vez ni máquinas solas: tratamiento manual y ejercicio, de principio a fin.</p></div>
+   <div class="cell rv d2"><span class="num">02</span><h3>Tu plan, por escrito</h3><p>Recibes por email los ejercicios con vídeo y lo que hemos visto en la sesión.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="tratamientos" class="trat">
+ <div class="wrap">
+  <div class="head rv"><div><span class="lab">Tratamientos</span><h2>Precios claros, sin sorpresas.</h2></div><p>Todas las sesiones son individuales. Si vienes por una mutua, consúltanos: trabajamos con las principales.</p></div>
+  <div class="list">
+   <div class="item rv"><span class="i">01</span><div><h3>Primera visita y valoración</h3><p>Historia, pruebas de movilidad, primer tratamiento y plan</p></div><span class="t">60 min</span><span class="p">45 €</span></div>
+   <div class="item rv"><span class="i">02</span><div><h3>Fisioterapia manual</h3><p>Espalda, cuello, hombro, rodilla, tobillo</p></div><span class="t">60 min</span><span class="p">40 €</span></div>
+   <div class="item rv"><span class="i">03</span><div><h3>Readaptación deportiva</h3><p>Vuelta al deporte tras lesión o cirugía</p></div><span class="t">60 min</span><span class="p">45 €</span></div>
+   <div class="item rv"><span class="i">04</span><div><h3>Suelo pélvico</h3><p>Embarazo, posparto y pérdidas de orina</p></div><span class="t">60 min</span><span class="p">50 €</span></div>
+   <div class="item rv"><span class="i">05</span><div><h3>Bono de 5 sesiones</h3><p>Para tratamientos de varias semanas</p></div><span class="t">5 × 60 min</span><span class="p">180 €<small>36 € la sesión</small></span></div>
+  </div>
+  <div class="mid rv"><div><b>¿No sabes cuál es el tuyo?</b><span>Empieza por la primera visita y te decimos qué necesitas.</span></div><a class="btn" href="#cita">Pedir primera visita</a></div>
+ </div>
+</section>
+
+<section id="como">
+ <div class="wrap">
+  <div class="head rv"><div><span class="lab">Cómo trabajamos</span><h2>Tres pasos, sin perder el tiempo.</h2></div><p>Desde el primer día sabes cuántas sesiones calculamos y qué tienes que hacer tú.</p></div>
+  <div class="steps">
+   <div class="cell rv"><h3>Valoramos</h3><p>Escuchamos qué te pasa, exploramos y te explicamos el origen del dolor con palabras normales.</p></div>
+   <div class="cell rv d1"><h3>Tratamos</h3><p>Terapia manual y ejercicio en la misma sesión, adaptados a cómo respondes.</p></div>
+   <div class="cell rv d2"><h3>Te damos el alta</h3><p>Cuando no nos necesitas, te lo decimos. Y te dejamos una rutina para que no vuelva.</p></div>
+  </div>
+  <div class="ph rv" role="img" aria-label="Espacio para foto del equipo trabajando"><div class="grain"></div><span class="cap">Foto · ejercicio guiado en sala</span></div>
+ </div>
+</section>
+
+<section id="opiniones" style="padding-top:0">
+ <div class="wrap">
+  <div class="head rv"><div><span class="lab">Opiniones</span><h2>Lo que cuentan los pacientes.</h2></div><p>Reseñas de ejemplo: en la web real ponemos las vuestras de Google, con nombre y enlace.</p></div>
+  <div class="quotes">
+   <div class="cell rv"><span class="stars" aria-label="5 estrellas">★★★★★</span><p>«Llevaba meses con la espalda y en cuatro sesiones estaba entrenando otra vez. Me explicaron todo y me mandaban los ejercicios por email.»</p><div class="qf"><span>Paciente en Google</span><span class="tag">Ejemplo</span></div></div>
+   <div class="stack">
+    <div class="cell rv d1"><span class="stars" aria-label="5 estrellas">★★★★★</span><p>«Puntuales y muy claros con los precios.»</p><div class="qf"><span>Paciente en Google</span><span class="tag">Ejemplo</span></div></div>
+    <div class="cell rv d2"><span class="stars" aria-label="5 estrellas">★★★★★</span><p>«La readaptación tras la rodilla, de diez.»</p><div class="qf"><span>Paciente en Google</span><span class="tag">Ejemplo</span></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="preguntas" style="padding-top:0">
+ <div class="wrap faq">
+  <div class="head rv"><span class="lab">Preguntas</span><h2>Dudas antes de la primera cita.</h2><p>Si no está aquí, escríbenos desde el formulario y te respondemos en el día.</p></div>
+  <div class="rv d1">
+   <details><summary>¿Necesito volante del médico?</summary><p>No. Puedes venir directamente. Si tienes informes o pruebas de imagen, tráelos a la primera visita.</p></details>
+   <details><summary>¿Qué ropa llevo?</summary><p>Ropa cómoda o deportiva. Tenemos vestuario por si vienes del trabajo.</p></details>
+   <details><summary>¿Trabajáis con mutuas?</summary><p>Sí, con las principales. Dinos la tuya al pedir cita y te confirmamos cobertura antes de venir.</p></details>
+   <details><summary>¿Cuántas sesiones voy a necesitar?</summary><p>Te damos una estimación en la primera visita y la revisamos cada dos sesiones.</p></details>
+   <details><summary>¿Puedo cancelar o cambiar la cita?</summary><p>Sí, sin coste avisando con 24 horas desde el enlace del email de confirmación.</p></details>
+   <details><summary>¿Cómo se paga?</summary><p>Tarjeta, Bizum o efectivo al terminar la sesión.</p></details>
+  </div>
+ </div>
+</section>
+
+<section id="cita" style="padding-top:0">
+ <div class="wrap">
+  <div class="cita rv">
+   <div><span class="lab">Pedir cita</span><h2>Esta semana aún hay huecos.</h2><p>Elige cuándo te viene bien y te confirmamos el día y la hora por email en menos de 24 horas.</p>
+    <div class="cinfo"><div><b>Horario</b>Lunes a viernes 8:00 – 21:00<br>Sábados 9:00 – 14:00</div><div><b>Dónde</b>Avenida de Ejemplo, 24 · bajo<br>Nervión, Sevilla<br>citas@ejemplo.es</div></div>
+   </div>
+   <form onsubmit="return enviar(event)">
+    <h3>Tu cita</h3>
+    <label>Nombre<input required autocomplete="name"></label>
+    <label>Email<input required type="email" autocomplete="email"></label>
+    <label>Motivo<select><option>Primera visita y valoración</option><option>Fisioterapia manual</option><option>Readaptación deportiva</option><option>Suelo pélvico</option><option>Otro</option></select></label>
+    <fieldset style="border:0;display:grid;gap:8px"><legend style="font:600 14px/1 var(--f);margin-bottom:8px">¿Cuándo te viene mejor?</legend>
+     <div class="chips"><label><input type="radio" name="fr" checked><span>Mañanas</span></label><label><input type="radio" name="fr"><span>Mediodía</span></label><label><input type="radio" name="fr"><span>Tardes</span></label></div></fieldset>
+    <button class="btn" type="submit">Pedir cita</button>
+    <small>Sin compromiso · te respondemos en menos de 24 h</small>
+    <div class="ok" role="status">Esto es una demo: en la web real, esta solicitud llegaría al correo de la clínica al momento. <a href="https://www.juncoestudiosev.es/#contacto">¿Quieres una así?</a></div>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Velarde Fisioterapia · Clínica ficticia</span><span>Web de demostración diseñada por <a href="https://www.juncoestudiosev.es/">Junco Estudio</a></span></div></footer>
+<a class="btn sticky" href="#cita">Pedir cita</a>
+<script>
+document.documentElement.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>8),{passive:true});
+function enviar(e){e.preventDefault();e.target.querySelector('.ok').style.display='block';e.target.querySelector('button').disabled=true;return false}
+</script>
+</body>
+</html>

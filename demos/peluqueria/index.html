@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lirio · Estudio de color en la Alameda — Demo de Junco Estudio</title>
+<meta name="description" content="Web de demostración de Junco Estudio para una peluquería. Negocio ficticio.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F5EFEA">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="f/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Syne";src:url(f/syne-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Syne";src:url(f/syne-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(f/dm-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(f/dm-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--bg:#F5EFEA;--card:#FBF8F5;--line:#E4D9D1;--ink:#1F1A1E;--mut:#5E5359;--acc:#5B2A86;--acc2:#45206A;
+--d:"Syne",system-ui,sans-serif;--f:"DM Sans",system-ui,sans-serif;--max:1320px;--gut:clamp(16px,3.5vw,44px);--sec:clamp(80px,11vw,150px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:clip;background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--f);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{font-family:var(--d);font-weight:800;letter-spacing:-.04em;line-height:.95}
+h2{font-size:clamp(38px,6.4vw,96px)}
+.kick{font:500 14px/1 var(--f);color:var(--acc);display:inline-flex;align-items:center;gap:10px}
+.kick::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 28px;border-radius:99px;background:var(--ink);color:#fff;font:500 16px/1 var(--f);text-decoration:none;border:0;cursor:pointer;transition:background .3s}
+.btn:hover{background:var(--acc)}
+.btn .dot{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;margin-right:-14px;transition:transform .3s}
+.btn:hover .dot{transform:rotate(-45deg)}
+.btn2{display:inline-flex;align-items:center;min-height:56px;padding:0 26px;border-radius:99px;border:1px solid rgba(31,26,30,.25);font:500 16px/1 var(--f);text-decoration:none;transition:background .3s}
+.btn2:hover{background:rgba(255,255,255,.5)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.demo{background:var(--ink);color:#D8CCD3;font:400 13px/1.4 var(--f);text-align:center;padding:9px 16px}
+.demo a{color:#E2C9F2}
+/* nav */
+.nav{position:absolute;left:0;right:0;z-index:20}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+.logo{font:800 28px/1 var(--d);letter-spacing:-.05em;text-decoration:none}
+.logo sup{font:500 11px/1 var(--f);letter-spacing:.1em;margin-left:4px;vertical-align:super}
+.nav nav{display:flex;gap:6px;align-items:center;background:rgba(251,248,245,.6);backdrop-filter:blur(12px);padding:6px;border-radius:99px;border:1px solid rgba(255,255,255,.6)}
+.nav nav a:not(.btn){text-decoration:none;padding:10px 16px;border-radius:99px;font-size:15px;font-weight:500}
+.nav nav a:not(.btn):hover{background:rgba(255,255,255,.8)}
+.nav .btn{min-height:42px;padding:0 20px;font-size:15px}
+/* hero */
+.hero{position:relative;min-height:min(100svh,940px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;padding:140px 0 56px}
+.blobs{position:absolute;inset:0;z-index:-2;background:#EFD9D3}
+.blobs i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.95}
+.b1{width:60vw;height:60vw;left:-12vw;top:-18vw;background:#F2B8A8;animation:m1 22s ease-in-out infinite alternate}
+.b2{width:52vw;height:52vw;right:-14vw;top:-6vw;background:#C7B2E6;animation:m2 26s ease-in-out infinite alternate}
+.b3{width:46vw;height:46vw;left:28vw;bottom:-26vw;background:#F6D6B8;animation:m3 20s ease-in-out infinite alternate}
+.b4{width:26vw;height:26vw;right:18vw;bottom:-4vw;background:#8F63B8;opacity:.55!important;animation:m1 24s ease-in-out infinite alternate-reverse}
+@keyframes m1{to{transform:translate(8vw,6vw) scale(1.1)}}
+@keyframes m2{to{transform:translate(-10vw,8vw) scale(.92)}}
+@keyframes m3{to{transform:translate(-6vw,-6vw) scale(1.08)}}
+.noise{position:absolute;inset:0;z-index:-1;opacity:.45;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero .wrap{width:100%;display:grid;grid-template-columns:8fr 4fr;gap:32px;align-items:end}
+.hero h1{font-size:clamp(50px,11.5vw,184px);line-height:.86;letter-spacing:-.055em}
+.hero h1 span{display:block}
+.hero h1 .o{font-family:var(--d);color:var(--acc)}
+.hero-side p{font-size:clamp(17px,1.4vw,20px);color:#3B3237;max-width:24em}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.slot{position:absolute;right:clamp(16px,6vw,96px);top:clamp(130px,22vh,220px);background:rgba(251,248,245,.75);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);border-radius:22px;padding:16px 18px;display:flex;gap:14px;align-items:center;box-shadow:0 20px 50px rgba(91,42,134,.15);animation:fl 6s ease-in-out infinite alternate}
+.slot .av{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#F2B8A8,#8F63B8)}
+.slot small{display:block;font-size:12px;color:var(--mut)}
+.slot b{font:700 17px/1.2 var(--d);letter-spacing:-.02em}
+@keyframes fl{to{transform:translateY(-12px)}}
+/* marquee */
+.mq{background:var(--ink);color:var(--bg);overflow:hidden;padding:22px 0;white-space:nowrap}
+.mq div{display:inline-flex;gap:40px;animation:mq 30s linear infinite;font:700 clamp(22px,2.6vw,34px)/1 var(--d);letter-spacing:-.02em}
+.mq span::after{content:"✳";margin-left:40px;color:#C7B2E6}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:var(--sec) 0}
+/* manifiesto */
+.man{display:grid;grid-template-columns:4fr 8fr;gap:40px;align-items:start}
+.man p.big{font:700 clamp(28px,3.4vw,50px)/1.1 var(--d);letter-spacing:-.035em}
+.man p.big em{font-style:normal;color:var(--acc)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:64px}
+.nums div{border-top:1px solid var(--line);padding-top:20px}
+.nums b{display:block;font:800 clamp(52px,6vw,88px)/1 var(--d);letter-spacing:-.06em}
+.nums span{color:var(--mut);font-size:16px}
+/* servicios */
+.svc-h{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.svc-h p{color:var(--mut);max-width:26em}
+.svc{border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:24px;align-items:center;padding:30px 8px;border-bottom:1px solid var(--line);text-decoration:none;position:relative;transition:padding .35s,background .35s;border-radius:0}
+.row:hover{background:var(--card);padding-left:24px;padding-right:24px;border-radius:20px}
+.row h3{font-size:clamp(30px,3.6vw,52px);letter-spacing:-.045em}
+.row p{font-size:15px;color:var(--mut);margin-top:8px}
+.row .t{font-size:15px;color:var(--mut)}
+.row .p{font:700 clamp(22px,2vw,28px)/1 var(--d);letter-spacing:-.03em;min-width:110px;text-align:right;white-space:nowrap}
+.row .p small{display:block;font:400 12px/1.6 var(--f);color:var(--mut);letter-spacing:0}
+.mid{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:36px;padding:26px 30px;border-radius:24px;background:#E9DDF3}
+.mid b{font:700 22px/1.2 var(--d);letter-spacing:-.03em}
+.mid span{display:block;font-size:15px;color:var(--mut)}
+/* galería */
+.gal{display:grid;grid-template-columns:5fr 4fr 3fr;gap:16px;align-items:end}
+.ph{position:relative;border-radius:28px;overflow:hidden;background:#ddd}
+.ph::after{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ph span{position:absolute;left:14px;bottom:14px;z-index:1;font-size:12px;font-weight:500;background:rgba(251,248,245,.85);padding:7px 12px;border-radius:99px}
+.g1{aspect-ratio:4/5;background:radial-gradient(40% 50% at 50% 40%,#C98E6B,#7A4A35 60%,transparent 75%),linear-gradient(170deg,#E9C8B5,#B88A73)}
+.g2{aspect-ratio:3/4;background:radial-gradient(45% 55% at 45% 45%,#E8D1A8,#B78F5E 55%,transparent 75%),linear-gradient(200deg,#D9C6E8,#A98BC8)}
+.g3{aspect-ratio:3/5;background:radial-gradient(40% 40% at 55% 35%,#4B2E3E,#2A1A22 60%,transparent 80%),linear-gradient(180deg,#F1D3C9,#D59E92)}
+.gal-t{margin-top:40px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--mut);font-size:16px}
+/* reseñas */
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rev blockquote{background:var(--card);border-radius:28px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:280px}
+.rev blockquote:nth-child(2){background:var(--acc);color:#fff}
+.rev p{font:700 clamp(21px,1.8vw,26px)/1.2 var(--d);letter-spacing:-.03em}
+.rev footer{display:flex;justify-content:space-between;align-items:center;font-size:14px;opacity:.8}
+.tag{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:1px solid currentColor;padding:4px 9px;border-radius:99px}
+/* faq */
+.faq{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start}
+.faq h2{position:sticky;top:40px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;font:700 clamp(20px,1.8vw,24px)/1.25 var(--d);letter-spacing:-.025em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M6 1v10M1 6h10' stroke='%231F1A1E' stroke-width='1.6'/%3E%3C/svg%3E") center no-repeat;transition:transform .3s,background-color .3s}
+details[open] summary::after{transform:rotate(45deg);background-color:#E9DDF3}
+details p{padding:0 0 26px;color:var(--mut);max-width:34em}
+/* reserva */
+.cta{position:relative;overflow:hidden;isolation:isolate;border-radius:36px;padding:clamp(28px,5vw,80px);display:grid;grid-template-columns:7fr 5fr;gap:clamp(28px,5vw,64px);align-items:center}
+.cta .blobs{z-index:-2}
+.cta h2{font-size:clamp(48px,7vw,112px)}
+.cta .info{margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:15px;color:#3B3237}
+.cta .info b{display:block;font-weight:500;color:var(--ink)}
+form{background:rgba(251,248,245,.85);backdrop-filter:blur(14px);border-radius:28px;padding:clamp(22px,3vw,34px);display:grid;gap:14px}
+form h3{font-size:28px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+input,select{font:400 16px/1.3 var(--f);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+input:focus,select:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px #E9DDF3}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form .btn{justify-content:center;width:100%}
+form small{font-size:13px;color:var(--mut);text-align:center}
+.ok{display:none;background:#E9DDF3;border-radius:14px;padding:14px;font-size:15px}
+footer.ft{padding:48px 0 100px;font-size:14px;color:var(--mut)}
+footer.ft .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.big-logo{font:800 clamp(80px,22vw,340px)/.8 var(--d);letter-spacing:-.07em;color:#EADFD7;margin-bottom:32px;user-select:none}
+.sticky{display:none}
+/* movimiento */
+.js .rv{opacity:0;transform:translateY(30px) scale(.985);transition:opacity 1s ease,transform 1s cubic-bezier(.16,1,.3,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .hero h1 span{opacity:0;transform:translateY(40%);transition:opacity 1s ease,transform 1.1s cubic-bezier(.16,1,.3,1)}
+.js .ready .hero h1 span{opacity:1;transform:none}
+.js .ready .hero h1 span:nth-child(2){transition-delay:.12s}
+@media (prefers-reduced-motion:reduce){.blobs i,.slot,.mq div{animation:none}.js .rv,.js .hero h1 span{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:980px){
+ .nav nav a:not(.btn){display:none}.nav nav{background:none;border:0;padding:0;backdrop-filter:none}
+ .hero .wrap,.man,.faq,.cta{grid-template-columns:1fr}
+ .faq h2{position:static}
+ .slot{top:auto;bottom:auto;position:relative;right:auto;margin-bottom:24px;width:max-content}
+ .hero{flex-direction:column;align-items:stretch;justify-content:flex-end}
+ .hero .slot{margin-left:var(--gut)}
+ .gal{grid-template-columns:1fr 1fr}.g3{display:none}
+ .rev{grid-template-columns:1fr}.rev blockquote{min-height:0}
+ .row{grid-template-columns:1fr auto}.row .t{display:none}.row .p{min-width:0}
+}
+@media (max-width:600px){
+ body{font-size:17px}
+ .nav .btn{display:none}
+ .hero{min-height:88svh;padding-top:110px}
+ .nums{grid-template-columns:1fr;gap:8px}
+ .two,.cta .info{grid-template-columns:1fr}
+ .gal{grid-template-columns:1fr}.g2{display:none}
+ .cta{border-radius:28px}
+ .sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;justify-content:center;box-shadow:0 12px 30px rgba(31,26,30,.3)}
+}
+</style>
+</head>
+<body>
+<div class="demo">Web de demostración de <a href="https://www.juncoestudiosev.es/">Junco Estudio</a> · Lirio es una peluquería ficticia · <a href="https://www.juncoestudiosev.es/#contacto">Quiero una web así →</a></div>
+<div style="position:relative">
+<header class="nav"><div class="wrap">
+ <a class="logo" href="#">lirio<sup>ESTUDIO</sup></a>
+ <nav aria-label="Principal"><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#opiniones">Opiniones</a><a href="#preguntas">Preguntas</a><a class="btn" href="#reservar">Reservar</a></nav>
+</div></header>
+
+<section class="hero" aria-labelledby="t1">
+ <div class="blobs" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div><div class="noise" aria-hidden="true"></div>
+ <div class="slot" aria-hidden="true"><div class="av"></div><div><small>Próximo hueco libre</small><b>Jueves · 17:30</b></div></div>
+ <div class="wrap">
+  <h1 id="t1"><span>Color que</span><span>se te <span class="o" style="display:inline">parece.</span></span></h1>
+  <div class="hero-side">
+   <p>Estudio de color y corte en la Alameda. Te escuchamos primero, diagnosticamos tu pelo y solo después cogemos las tijeras.</p>
+   <div class="acts"><a class="btn" href="#reservar">Reservar cita <span class="dot" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 10L10 2M4 2h6v6" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></span></a><a class="btn2" href="#servicios">Servicios y precios</a></div>
+  </div>
+ </div>
+</section>
+</div>
+
+<div class="mq" aria-hidden="true"><div><span>Balayage</span><span>Corte con diagnóstico</span><span>Color sin amoniaco</span><span>Tratamientos</span><span>Recogidos de invitada</span><span>Balayage</span><span>Corte con diagnóstico</span><span>Color sin amoniaco</span><span>Tratamientos</span><span>Recogidos de invitada</span></div></div>
+
+<main>
+<section aria-label="El estudio">
+ <div class="wrap">
+  <div class="man rv"><span class="kick">El estudio</span><p class="big">Una silla, una persona y el tiempo que haga falta. <em>Sin prisas, sin secadores a la vez,</em> sin salir con un color que no pediste.</p></div>
+  <div class="nums">
+   <div class="rv"><b>1:1</b><span>Una clienta cada vez por estilista</span></div>
+   <div class="rv"><b>15'</b><span>de diagnóstico antes de cada color</span></div>
+   <div class="rv"><b>0 %</b><span>amoniaco en los tintes · dato de ejemplo</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="servicios" style="padding-top:0" aria-labelledby="t2">
+ <div class="wrap">
+  <div class="svc-h rv"><div><span class="kick">Servicios</span><h2 id="t2" style="margin-top:20px">Carta de<br>servicios.</h2></div><p>Precios orientativos para melena media. Te damos el precio cerrado en el diagnóstico, antes de empezar.</p></div>
+  <div class="svc">
+   <a class="row rv" href="#reservar"><div><h3>Corte y peinado</h3><p>Lavado con masaje, corte y secado</p></div><span class="t">50 min</span><span class="p">32 €</span></a>
+   <a class="row rv" href="#reservar"><div><h3>Color completo</h3><p>Tinte sin amoniaco y matiz</p></div><span class="t">1 h 30</span><span class="p">desde 48 €</span></a>
+   <a class="row rv" href="#reservar"><div><h3>Balayage</h3><p>Mechas a mano alzada, matiz y tratamiento</p></div><span class="t">3 h</span><span class="p">desde 95 €</span></a>
+   <a class="row rv" href="#reservar"><div><h3>Tratamiento de reparación</h3><p>Para pelo decolorado o castigado</p></div><span class="t">40 min</span><span class="p">28 €</span></a>
+   <a class="row rv" href="#reservar"><div><h3>Recogido de invitada</h3><p>Con prueba previa incluida</p></div><span class="t">1 h</span><span class="p">desde 55 €</span></a>
+  </div>
+  <div class="mid rv"><div><b>¿Primera vez con nosotras?</b><span>El diagnóstico de color es gratis y sin compromiso.</span></div><a class="btn" href="#reservar">Reservar diagnóstico</a></div>
+ </div>
+</section>
+
+<section id="trabajos" style="padding-top:0" aria-labelledby="t3">
+ <div class="wrap">
+  <div class="svc-h rv"><div><span class="kick">Trabajos</span><h2 id="t3" style="margin-top:20px">Antes y después.</h2></div><p>En la web real, aquí van fotos vuestras hechas por nosotros, con la misma luz en todas.</p></div>
+  <div class="gal">
+   <div class="ph g1 rv" role="img" aria-label="Espacio para foto de un balayage"><span>Foto · balayage cobrizo</span></div>
+   <div class="ph g2 rv" role="img" aria-label="Espacio para foto de un rubio"><span>Foto · rubio miel</span></div>
+   <div class="ph g3 rv" role="img" aria-label="Espacio para foto de un corte"><span>Foto · bob corto</span></div>
+  </div>
+  <div class="gal-t rv"><span>Más trabajos en Instagram</span><span>Fotografía y vídeo · Junco Estudio</span></div>
+ </div>
+</section>
+
+<section id="opiniones" style="padding-top:0" aria-labelledby="t4">
+ <div class="wrap">
+  <div class="svc-h rv"><div><span class="kick">Opiniones</span><h2 id="t4" style="margin-top:20px">Salen<br>contentas.</h2></div><p>Reseñas de ejemplo: en la web real ponemos las vuestras de Google.</p></div>
+  <div class="rev">
+   <blockquote class="rv"><p>«Por fin un rubio que no se me pone amarillo a las dos semanas.»</p><footer><span>Clienta en Google</span><span class="tag">Ejemplo</span></footer></blockquote>
+   <blockquote class="rv"><p>«Me explicaron qué le pasaba a mi pelo antes de tocarlo. Nunca me había pasado.»</p><footer><span>Clienta en Google</span><span class="tag">Ejemplo</span></footer></blockquote>
+   <blockquote class="rv"><p>«El recogido aguantó toda la boda.»</p><footer><span>Clienta en Google</span><span class="tag">Ejemplo</span></footer></blockquote>
+  </div>
+ </div>
+</section>
+
+<section id="preguntas" style="padding-top:0" aria-labelledby="t5">
+ <div class="wrap faq">
+  <h2 id="t5" class="rv">Antes de<br>venir.</h2>
+  <div class="rv">
+   <details><summary>¿Cuánto tarda un balayage?</summary><p>Entre dos horas y media y tres y media, según el largo y el punto de partida. Te lo decimos en el diagnóstico.</p></details>
+   <details><summary>¿Puedo cambiar o cancelar la cita?</summary><p>Sí, sin coste avisando con 24 horas. Para servicios de más de dos horas pedimos una pequeña señal.</p></details>
+   <details><summary>¿Qué productos usáis?</summary><p>Tintes sin amoniaco y tratamientos profesionales. Si tienes alergias, haz antes la prueba de sensibilidad.</p></details>
+   <details><summary>¿Hacéis novias e invitadas a domicilio?</summary><p>Sí, en Sevilla y alrededores, con prueba previa en el estudio.</p></details>
+   <details><summary>¿Cómo se paga?</summary><p>Tarjeta, Bizum o efectivo al terminar.</p></details>
+  </div>
+ </div>
+</section>
+
+<section id="reservar" style="padding-top:0" aria-labelledby="t6">
+ <div class="wrap">
+  <div class="cta rv">
+   <div class="blobs" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div><div class="noise" aria-hidden="true"></div>
+   <div><span class="kick">Reservar</span><h2 id="t6" style="margin-top:20px">Tu hueco<br>te espera.</h2>
+    <div class="info"><div><b>Horario</b>Martes a sábado<br>10:00 – 20:00</div><div><b>Dónde</b>Calle de Ejemplo, 8<br>Alameda, Sevilla</div></div></div>
+   <form onsubmit="return enviar(event)">
+    <h3>Pide tu cita</h3>
+    <label>Nombre<input required autocomplete="name"></label>
+    <label>Email<input required type="email" autocomplete="email"></label>
+    <div class="two"><label>Servicio<select><option>Diagnóstico gratis</option><option>Corte y peinado</option><option>Color completo</option><option>Balayage</option><option>Tratamiento</option><option>Recogido</option></select></label><label>Día preferido<input type="date"></label></div>
+    <button class="btn" type="submit">Reservar cita</button>
+    <small>Te confirmamos por email en el día</small>
+    <div class="ok" role="status">Esto es una demo: en la web real, esta cita llegaría al correo del estudio al momento. <a href="https://www.juncoestudiosev.es/#contacto">¿Quieres una así?</a></div>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap" style="display:block"><div class="big-logo" aria-hidden="true">lirio</div><div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><span>Lirio Estudio · Peluquería ficticia</span><span>Web de demostración diseñada por <a href="https://www.juncoestudiosev.es/">Junco Estudio</a></span></div></div></footer>
+<a class="btn sticky" href="#reservar">Reservar cita</a>
+<script>
+document.documentElement.classList.add('js');
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('ready')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+function enviar(e){e.preventDefault();e.target.querySelector('.ok').style.display='block';e.target.querySelector('button').disabled=true;return false}
+</script>
+</body>
+</html>

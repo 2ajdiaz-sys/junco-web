@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Albero · Cocina de brasa en Triana — Demo de Junco Estudio</title>
+<meta name="description" content="Web de demostración de Junco Estudio para un restaurante. Negocio ficticio.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12100E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="f/cormorant-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Cormorant";src:url(f/cormorant-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(f/cormorant-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Work Sans";src:url(f/work-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Work Sans";src:url(f/work-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--bg:#12100E;--bg2:#1A1714;--line:#2E2924;--ink:#EFE7DA;--mut:#A99F91;--acc:#D98A3D;--acc2:#E9A55E;
+--serif:"Cormorant",Georgia,serif;--sans:"Work Sans",system-ui,sans-serif;--max:1280px;--gut:clamp(20px,4vw,48px);--sec:clamp(80px,12vw,160px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:clip;background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.eyebrow{font:500 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);display:flex;gap:14px;align-items:center}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--acc)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;line-height:1}
+h2{font-size:clamp(44px,6vw,84px)}
+em{font-style:italic;color:var(--acc2)}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 28px;background:var(--acc);color:#1A0F05;font:500 16px/1 var(--sans);text-decoration:none;border:0;cursor:pointer;transition:background .3s}
+.btn:hover{background:var(--acc2)}
+.btn svg{transition:transform .3s}.btn:hover svg{transform:translateX(4px)}
+.btn2{display:inline-flex;align-items:center;min-height:54px;padding:0 4px;font:500 16px/1 var(--sans);text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .3s}
+.btn2:hover{border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
+.demo{background:#000;color:#cfc6b8;font:400 13px/1.4 var(--sans);text-align:center;padding:9px 16px}
+.demo a{color:var(--acc2)}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(18,16,14,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font:500 30px/1 var(--serif);text-decoration:none;letter-spacing:-.01em}
+.logo span{font-style:italic;color:var(--acc)}
+.nav nav{display:flex;gap:34px;align-items:center;font-size:15px}
+.nav nav a{text-decoration:none;color:var(--mut);transition:color .2s}.nav nav a:hover{color:var(--ink)}
+.nav nav .btn{min-height:44px;padding:0 20px;color:#1A0F05;font-size:15px}
+/* hero */
+.hero{padding:clamp(48px,8vw,104px) 0 0}
+.hero .grid{align-items:end}
+.hero-txt{grid-column:1/8;padding-bottom:clamp(8px,4vw,56px)}
+.hero h1{font-size:clamp(58px,9.4vw,140px);line-height:.92;letter-spacing:-.035em;margin:28px 0 32px}
+.hero p.lead{font-size:clamp(18px,1.6vw,21px);color:var(--mut);max-width:30em}
+.acts{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-top:40px}
+.micro{margin-top:18px;font-size:14px;color:var(--mut)}
+.hero-img{grid-column:8/13}
+.photo{position:relative;overflow:hidden;background:#241A12}
+.photo .ph{position:absolute;inset:0;background:
+ radial-gradient(60% 45% at 50% 78%,rgba(255,150,60,.85),rgba(190,70,20,.35) 45%,transparent 70%),
+ radial-gradient(40% 30% at 30% 30%,rgba(120,80,50,.5),transparent 70%),
+ radial-gradient(90% 70% at 70% 10%,#3A2A1E,transparent 70%),
+ linear-gradient(180deg,#1E1712,#2B1D12 60%,#140E0A)}
+.photo .grain{position:absolute;inset:0;opacity:.32;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.photo figcaption{position:absolute;left:18px;bottom:16px;right:18px;display:flex;justify-content:space-between;font:400 12px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:rgba(239,231,218,.75)}
+.hero-img .photo{aspect-ratio:4/5.4}
+.ph-a{animation:flick 5s ease-in-out infinite alternate}
+@keyframes flick{0%{filter:brightness(.92)}50%{filter:brightness(1.06)}100%{filter:brightness(.97)}}
+.facts{margin-top:clamp(48px,7vw,88px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.facts .wrap>div{padding:22px 0;font-size:15px;color:var(--mut)}
+.facts .wrap>div+div{padding-left:24px;border-left:1px solid var(--line)}
+.facts b{display:block;font-weight:500;color:var(--ink);margin-bottom:4px}
+/* casa */
+section{padding:var(--sec) 0}
+.casa .grid{row-gap:56px}
+.casa-h{grid-column:1/7}
+.casa-h h2{margin-top:26px}
+.casa-big{grid-column:8/13;align-self:end;border-left:1px solid var(--line);padding-left:32px}
+.casa-big .n{font:500 clamp(96px,12vw,168px)/.85 var(--serif);color:var(--acc);letter-spacing:-.04em}
+.casa-big p{color:var(--mut);margin-top:16px;max-width:22em}
+.ben{grid-column:1/13;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
+.ben article{border-top:1px solid var(--line);padding-top:26px}
+.ben .k{font:500 13px/1 var(--sans);letter-spacing:.16em;color:var(--acc)}
+.ben h3{font-size:34px;margin:18px 0 12px}
+.ben p{color:var(--mut);font-size:17px}
+.duo{display:grid;grid-template-columns:7fr 5fr;gap:24px;margin-top:clamp(64px,8vw,112px)}
+.duo .photo:first-child{aspect-ratio:16/11}
+.duo .photo:last-child{aspect-ratio:4/5;margin-top:clamp(40px,8vw,120px)}
+.ph-b{background:radial-gradient(55% 50% at 45% 55%,#E9DCC6,#C9B28E 40%,transparent 62%),radial-gradient(70% 60% at 50% 55%,#5A4434,transparent 75%),linear-gradient(160deg,#2A211A,#17120E)!important}
+.ph-c{background:radial-gradient(35% 28% at 55% 40%,rgba(217,138,61,.9),transparent 70%),radial-gradient(60% 70% at 40% 70%,#4A2E1D,transparent 70%),linear-gradient(200deg,#3B2A1E,#120D0A)!important}
+/* carta */
+.carta{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.carta-top{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:64px}
+.carta-top h2{margin-top:26px}
+.carta-top p{color:var(--mut);max-width:24em}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 48px}
+.menu h3{font:500 13px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--acc);padding-bottom:18px;border-bottom:1px solid var(--line)}
+.dish{display:grid;grid-template-columns:1fr auto;gap:4px 18px;padding:20px 0;border-bottom:1px solid var(--line)}
+.dish b{font:500 24px/1.15 var(--serif);letter-spacing:-.01em}
+.dish i{font:500 22px/1.15 var(--serif);font-style:normal;color:var(--ink)}
+.dish span{grid-column:1/3;font-size:15px;color:var(--mut)}
+.carta-cta{margin-top:56px;display:flex;align-items:center;gap:28px;flex-wrap:wrap;color:var(--mut);font-size:15px}
+/* reseñas */
+.res-h{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
+.res-h h2{margin-top:26px}
+.score{display:flex;align-items:baseline;gap:14px;color:var(--mut);font-size:15px}
+.score b{font:500 64px/1 var(--serif);color:var(--ink)}
+.quotes{display:grid;grid-template-columns:5fr 4fr 3fr;gap:24px}
+.quotes blockquote{border:1px solid var(--line);padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-height:280px}
+.quotes blockquote:first-child{background:var(--bg2)}
+.quotes p{font:500 clamp(24px,2.2vw,30px)/1.2 var(--serif);letter-spacing:-.01em}
+.quotes blockquote:nth-child(n+2) p{font-size:22px}
+.quotes footer{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
+.tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);padding:4px 8px;color:var(--mut)}
+/* faq */
+.faq .grid{align-items:start}
+.faq-h{grid-column:1/5;position:sticky;top:110px}
+.faq-h h2{margin-top:26px}
+.faq-l{grid-column:6/13}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:28px 0;font:500 26px/1.2 var(--serif)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 28px/1 var(--sans);color:var(--acc);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mut);padding:0 0 28px;max-width:36em}
+/* reservar */
+.res{position:relative;overflow:hidden;border-top:1px solid var(--line)}
+.res::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:80%;background:radial-gradient(50% 50% at 50% 100%,rgba(217,138,61,.28),transparent 70%);pointer-events:none}
+.res .grid{position:relative;align-items:start}
+.res-t{grid-column:1/7}
+.res-t h2{font-size:clamp(52px,6.4vw,96px);margin:26px 0 28px}
+.res-t p{color:var(--mut);max-width:28em}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:48px;font-size:15px;color:var(--mut)}
+.info b{display:block;color:var(--ink);font-weight:500;margin-bottom:6px}
+.map{margin-top:40px;height:200px;border:1px solid var(--line);position:relative;background:
+ linear-gradient(90deg,transparent 49.6%,#2B2621 49.6% 50.4%,transparent 50.4%) 0 0/120px 120px,
+ linear-gradient(0deg,transparent 49.6%,#2B2621 49.6% 50.4%,transparent 50.4%) 0 0/120px 120px,
+ linear-gradient(115deg,transparent 46%,#1F2A2C 46% 58%,transparent 58%),#171411}
+.map::after{content:"";position:absolute;left:58%;top:46%;width:14px;height:14px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 8px rgba(217,138,61,.2)}
+.map span{position:absolute;left:14px;bottom:12px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+form{grid-column:8/13;background:var(--bg2);border:1px solid var(--line);padding:clamp(24px,3vw,40px);display:grid;gap:18px}
+form h3{font-size:34px}
+label{display:grid;gap:8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+input,select{font:400 17px/1.3 var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid #4A433B;padding:10px 0;border-radius:0}
+input:focus,select:focus{outline:0;border-color:var(--acc)}
+select option{background:var(--bg2)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form .btn{width:100%;justify-content:center;margin-top:8px}
+form small{font-size:13px;color:var(--mut)}
+.ok{display:none;border:1px solid var(--acc);padding:18px;font-size:15px}
+.ok a{color:var(--acc2)}
+footer.ft{border-top:1px solid var(--line);padding:40px 0 100px;font-size:14px;color:var(--mut)}
+footer.ft .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.sticky{display:none}
+/* movimiento: el texto se ve aunque falle el JS */
+.js .ln{display:block;overflow:hidden}
+.js .ln>span{display:block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.7,.1,1)}
+.js .in .ln>span{transform:none}
+.js .ln:nth-child(2)>span{transition-delay:.1s}.js .ln:nth-child(3)>span{transition-delay:.2s}
+.js .fd{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.1,1)}
+.js .in.fd,.js .in .fd{opacity:1;transform:none}
+.js .mask{clip-path:inset(100% 0 0 0);transition:clip-path 1.2s cubic-bezier(.7,0,.2,1)}
+.js .mask.in{clip-path:inset(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.js .ln>span,.js .fd,.js .mask{transform:none!important;opacity:1!important;clip-path:none!important;transition:none!important}.ph-a{animation:none}html{scroll-behavior:auto}}
+@media (max-width:960px){
+ .nav nav a:not(.btn){display:none}
+ .hero-txt,.hero-img,.casa-h,.casa-big,.faq-h,.faq-l,.res-t,form{grid-column:1/13}
+ .hero-img .photo{aspect-ratio:4/3.4}
+ .casa-big{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:28px}
+ .ben,.menu{grid-template-columns:1fr}
+ .menu{gap:48px}
+ .quotes{grid-template-columns:1fr}
+ .quotes blockquote{min-height:0}
+ .faq-h{position:static}
+ .duo{grid-template-columns:1fr}.duo .photo:last-child{margin-top:0;aspect-ratio:16/11}
+}
+@media (max-width:640px){
+ body{font-size:17px}
+ .nav nav .btn{display:none}
+ .facts .wrap{grid-template-columns:1fr}
+ .facts .wrap>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+ .info,.row{grid-template-columns:1fr}
+ .acts{gap:18px}
+ .sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+}
+</style>
+</head>
+<body>
+<div class="demo">Web de demostración de <a href="https://www.juncoestudiosev.es/">Junco Estudio</a> · Albero es un restaurante ficticio · <a href="https://www.juncoestudiosev.es/#contacto">Quiero una web así →</a></div>
+<header class="nav"><div class="wrap">
+ <a class="logo" href="#">Albero<span>.</span></a>
+ <nav aria-label="Principal"><a href="#casa">La casa</a><a href="#carta">Carta</a><a href="#resenas">Reseñas</a><a href="#preguntas">Preguntas</a><a class="btn" href="#reservar">Reservar mesa</a></nav>
+</div></header>
+
+<main>
+<section class="hero" style="padding-bottom:0" aria-labelledby="t1">
+ <div class="wrap grid">
+  <div class="hero-txt">
+   <p class="eyebrow fd">Nº 07 — Carta de invierno · Triana</p>
+   <h1 id="t1" class="rv"><span class="ln"><span>Brasa lenta,</span></span><span class="ln"><span>producto de</span></span><span class="ln"><span><em>la vega.</em></span></span></h1>
+   <p class="lead fd">Cocina de mercado a la brasa de encina. Mediodías y noches, de martes a domingo, con la carta que marca cada semana el mercado.</p>
+   <div class="acts fd"><a class="btn" href="#reservar">Reservar mesa <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a><a class="btn2" href="#carta">Ver la carta</a></div>
+   <p class="micro fd">Confirmación por email en el día · sin pagar nada por adelantado</p>
+  </div>
+  <figure class="hero-img"><div class="photo mask rv"><div class="ph ph-a"></div><div class="grain"></div><figcaption><span>Foto · la brasa, 21:30 h</span><span>01</span></figcaption></div></figure>
+ </div>
+ <div class="facts"><div class="wrap">
+  <div><b>Martes a domingo</b>13:30–16:30 · 20:30–23:30</div>
+  <div><b>Calle de Ejemplo, 12</b>Triana, Sevilla</div>
+  <div><b>Grupos hasta 14</b>Reservado privado al fondo</div>
+ </div></div>
+</section>
+
+<section id="casa" class="casa" aria-labelledby="t2">
+ <div class="wrap grid">
+  <div class="casa-h rv"><p class="eyebrow">01 — La casa</p><h2 id="t2"><span class="ln"><span>Pocas cosas,</span></span><span class="ln"><span><em>bien hechas.</em></span></span></h2></div>
+  <div class="casa-big fd rv"><div class="n">12 h</div><p>de brasa encendida cada día. La encina se prende a las diez de la mañana y no se apaga hasta el último servicio.</p></div>
+  <div class="ben">
+   <article class="fd rv"><span class="k">I</span><h3>Mercado cada mañana</h3><p>Compramos en el mercado de Triana a primera hora. Lo que no llega fresco, no entra en carta.</p></article>
+   <article class="fd rv"><span class="k">II</span><h3>Fuego de encina</h3><p>Ni gas ni plancha: carnes, pescados y verduras pasan por la brasa y cogen su punto ahumado.</p></article>
+   <article class="fd rv"><span class="k">III</span><h3>Bodega de la tierra</h3><p>Cuarenta referencias, la mitad andaluzas, y una copa recomendada para cada plato.</p></article>
+  </div>
+ </div>
+ <div class="wrap duo">
+  <div class="photo mask rv"><div class="ph ph-b"></div><div class="grain"></div><figcaption><span>Foto · sala a mediodía</span><span>02</span></figcaption></div>
+  <div class="photo mask rv"><div class="ph ph-c"></div><div class="grain"></div><figcaption><span>Foto · el pase</span><span>03</span></figcaption></div>
+ </div>
+</section>
+
+<section id="carta" class="carta" aria-labelledby="t3">
+ <div class="wrap">
+  <div class="carta-top rv"><div><p class="eyebrow">02 — Carta</p><h2 id="t3"><span class="ln"><span>Lo que sale</span></span><span class="ln"><span><em>esta semana.</em></span></span></h2></div><p class="fd">Precios por plato. Cambia los jueves según mercado; pregunta por el pescado del día.</p></div>
+  <div class="menu">
+   <div class="fd rv"><h3>Para empezar</h3>
+    <div class="dish"><b>Tomate de la vega, aceite y sal</b><i>9</i><span>Con ventresca curada en casa</span></div>
+    <div class="dish"><b>Croquetas de puchero</b><i>8</i><span>Seis unidades, receta de la abuela</span></div>
+    <div class="dish"><b>Alcachofas a la brasa</b><i>12</i><span>Romesco suave y almendra tostada</span></div>
+   </div>
+   <div class="fd rv"><h3>De la brasa</h3>
+    <div class="dish"><b>Presa ibérica</b><i>22</i><span>Patata asada en ceniza y mojo verde</span></div>
+    <div class="dish"><b>Pescado del día</b><i>s/m</i><span>Entero, a la espalda, para dos</span></div>
+    <div class="dish"><b>Lomo alto madurado</b><i>58</i><span>El kilo · patatas y pimientos del piquillo</span></div>
+   </div>
+   <div class="fd rv"><h3>Para terminar</h3>
+    <div class="dish"><b>Torrija de brioche</b><i>7</i><span>Helado de canela</span></div>
+    <div class="dish"><b>Queso payoyo</b><i>11</i><span>Membrillo y picos de Estepa</span></div>
+    <div class="dish"><b>Naranja de la casa</b><i>6</i><span>Aceite, sal y hierbabuena</span></div>
+   </div>
+  </div>
+  <div class="carta-cta fd rv"><a class="btn" href="#reservar">Reservar para esta semana</a><span>Alergias o celiaquía: avísanos al reservar y adaptamos el plato.</span></div>
+ </div>
+</section>
+
+<section id="resenas" aria-labelledby="t4">
+ <div class="wrap">
+  <div class="res-h rv"><div><p class="eyebrow">03 — Reseñas</p><h2 id="t4"><span class="ln"><span>Lo dicen</span></span><span class="ln"><span><em>en la mesa.</em></span></span></h2></div><div class="score fd"><b>4,8</b><span>en Google<br>dato de ejemplo</span></div></div>
+  <div class="quotes">
+   <blockquote class="fd rv"><p>«La presa a la brasa es de las mejores que he comido en Sevilla. Servicio atento sin agobiar.»</p><footer><span>Cliente en Google</span><span class="tag">Ejemplo</span></footer></blockquote>
+   <blockquote class="fd rv"><p>«Fuimos doce para un cumpleaños y el reservado fue perfecto.»</p><footer><span>Cliente en Google</span><span class="tag">Ejemplo</span></footer></blockquote>
+   <blockquote class="fd rv"><p>«Repetiremos por las alcachofas.»</p><footer><span>Cliente en Google</span><span class="tag">Ejemplo</span></footer></blockquote>
+  </div>
+ </div>
+</section>
+
+<section id="preguntas" class="faq" aria-labelledby="t5" style="padding-top:0">
+ <div class="wrap grid">
+  <div class="faq-h rv"><p class="eyebrow">04 — Preguntas</p><h2 id="t5"><span class="ln"><span>Antes de</span></span><span class="ln"><span><em>venir.</em></span></span></h2></div>
+  <div class="faq-l fd rv">
+   <details><summary>¿Hace falta reservar?</summary><p>Los fines de semana sí. Entre semana solemos tener mesa, pero reservando te la guardamos junto a la brasa si la pides.</p></details>
+   <details><summary>¿Tenéis opciones sin gluten?</summary><p>Casi toda la carta es apta o adaptable. Avísanos al reservar y la cocina lo tiene en cuenta desde el principio.</p></details>
+   <details><summary>¿Dónde aparco?</summary><p>Hay un aparcamiento público a cinco minutos andando. En la confirmación te mandamos la ubicación.</p></details>
+   <details><summary>¿Hacéis comidas de grupo o empresa?</summary><p>Sí, hasta 14 personas en el reservado, con menú cerrado a elegir. Pídelo desde el formulario indicando el número de personas.</p></details>
+   <details><summary>¿Cómo se paga?</summary><p>Tarjeta o efectivo. No pedimos señal para reservar salvo en grupos de más de 10.</p></details>
+  </div>
+ </div>
+</section>
+
+<section id="reservar" class="res" aria-labelledby="t6">
+ <div class="wrap grid">
+  <div class="res-t rv"><p class="eyebrow">05 — Reservar</p><h2 id="t6"><span class="ln"><span>Te guardamos</span></span><span class="ln"><span><em>la mesa.</em></span></span></h2><p class="fd">Dinos día, hora y cuántos sois. Te confirmamos por email en el mismo día.</p>
+   <div class="info fd"><div><b>Horario</b>Martes a domingo<br>13:30–16:30 · 20:30–23:30<br>Lunes cerrado</div><div><b>Dónde</b>Calle de Ejemplo, 12<br>Triana, Sevilla<br>reservas@ejemplo.es</div></div>
+   <div class="map fd" role="img" aria-label="Mapa de ejemplo"><span>Mapa · Triana</span></div>
+  </div>
+  <form class="fd rv" onsubmit="return enviar(event)">
+   <h3>Reserva</h3>
+   <label>Nombre<input required autocomplete="name" name="n"></label>
+   <label>Email<input required type="email" autocomplete="email" name="e"></label>
+   <div class="row"><label>Día<input required type="date" name="d"></label><label>Hora<select name="h"><option>13:30</option><option>14:30</option><option>15:00</option><option>20:30</option><option selected>21:30</option><option>22:30</option></select></label></div>
+   <label>Personas<select name="p"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5–8</option><option>9–14</option></select></label>
+   <button class="btn" type="submit">Pedir la reserva</button>
+   <small>Sin pagar nada por adelantado · te respondemos en el día</small>
+   <div class="ok" role="status">Esto es una demo: en la web real, esta reserva te llegaría al correo al momento. <a href="https://www.juncoestudiosev.es/#contacto">¿Quieres una así para tu negocio?</a></div>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer class="ft"><div class="wrap"><span>Albero · Cocina de brasa · Negocio ficticio</span><span>Web de demostración diseñada por <a href="https://www.juncoestudiosev.es/">Junco Estudio</a></span></div></footer>
+<a class="btn sticky" href="#reservar">Reservar mesa</a>
+
+<script>
+document.documentElement.classList.add('js');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv,.fd').forEach(el=>io.observe(el));
+const d=document.querySelector('input[type=date]');if(d){const t=new Date();t.setDate(t.getDate()+1);d.min=new Date().toISOString().slice(0,10);d.value=t.toISOString().slice(0,10)}
+function enviar(e){e.preventDefault();const f=e.target;f.querySelector('.ok').style.display='block';f.querySelector('button').disabled=true;return false}
+</script>
+</body>
+</html>
