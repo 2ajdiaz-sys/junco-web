@@ -98,7 +98,7 @@ section{padding:var(--sec) 0}
 .gal{display:grid;grid-template-columns:5fr 4fr 3fr;gap:16px;align-items:end}
 .ph{position:relative;border-radius:28px;overflow:hidden;background:#ddd}
 .ph::after{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.ph span{position:absolute;left:14px;bottom:14px;z-index:1;font-size:12px;font-weight:500;background:rgba(251,248,245,.85);padding:7px 12px;border-radius:99px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ph span{position:absolute;left:14px;bottom:14px;z-index:1;font-size:12px;font-weight:500;background:rgba(251,248,245,.85);padding:7px 12px;border-radius:99px}
 .g1{aspect-ratio:4/5;background:radial-gradient(40% 50% at 50% 40%,#C98E6B,#7A4A35 60%,transparent 75%),linear-gradient(170deg,#E9C8B5,#B88A73)}
 .g2{aspect-ratio:3/4;background:radial-gradient(45% 55% at 45% 45%,#E8D1A8,#B78F5E 55%,transparent 75%),linear-gradient(200deg,#D9C6E8,#A98BC8)}
 .g3{aspect-ratio:3/5;background:radial-gradient(40% 40% at 55% 35%,#4B2E3E,#2A1A22 60%,transparent 80%),linear-gradient(180deg,#F1D3C9,#D59E92)}
@@ -219,11 +219,11 @@ footer.ft .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wr
 
 <section id="trabajos" style="padding-top:0" aria-labelledby="t3">
  <div class="wrap">
-  <div class="svc-h rv"><div><span class="kick">Trabajos</span><h2 id="t3" style="margin-top:20px">Antes y después.</h2></div><p>En la web real, aquí van fotos vuestras hechas por nosotros, con la misma luz en todas.</p></div>
+  <div class="svc-h rv"><div><span class="kick">Trabajos</span><h2 id="t3" style="margin-top:20px">Antes y después.</h2></div><p>En la web real, aquí van fotos de tus trabajos hechas por nosotros, con la misma luz en todas.</p></div>
   <div class="gal">
-   <div class="ph g1 rv" role="img" aria-label="Espacio para foto de un balayage"><span>Foto · balayage cobrizo</span></div>
-   <div class="ph g2 rv" role="img" aria-label="Espacio para foto de un rubio"><span>Foto · rubio miel</span></div>
-   <div class="ph g3 rv" role="img" aria-label="Espacio para foto de un corte"><span>Foto · bob corto</span></div>
+   <div class="ph g1 rv"><img src="https://images.unsplash.com/photo-1554519934-e32b1629d9ee?auto=format&fit=crop&w=900&q=72" alt="Melena larga con balayage rubio" loading="lazy"><span>Balayage rubio</span></div>
+   <div class="ph g2 rv"><img src="https://images.unsplash.com/photo-1605980625600-88b46abafa8d?auto=format&fit=crop&w=900&q=72" alt="Melena ondulada con degradado gris" loading="lazy"><span>Degradado ceniza</span></div>
+   <div class="ph g3 rv"><img src="https://images.unsplash.com/photo-1638064432648-bc2f9a91b06b?auto=format&fit=crop&w=900&q=72" alt="Peinado en el salón" loading="lazy"><span>Peinado en el estudio</span></div>
   </div>
   <div class="gal-t rv"><span>Más trabajos en Instagram</span><span>Fotografía y vídeo · Junco Estudio</span></div>
  </div>
@@ -272,7 +272,7 @@ footer.ft .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wr
  </div>
 </section>
 </main>
-<footer class="ft"><div class="wrap" style="display:block"><div class="big-logo" aria-hidden="true">lirio</div><div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><span>Lirio Estudio · Peluquería ficticia</span><span>Web de demostración diseñada por <a href="https://www.juncoestudiosev.es/">Junco Estudio</a></span></div></div></footer>
+<footer class="ft"><div class="wrap" style="display:block"><div class="big-logo" aria-hidden="true">lirio</div><div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><span>Lirio Estudio · Peluquería ficticia · Fotos de Unsplash</span><span>Web de demostración diseñada por <a href="https://www.juncoestudiosev.es/">Junco Estudio</a></span></div></div></footer>
 <a class="btn sticky" href="#reservar">Reservar cita</a>
 <script>
 document.documentElement.classList.add('js');

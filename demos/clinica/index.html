@@ -56,7 +56,7 @@ h2{font-size:clamp(36px,4.6vw,60px)}
  radial-gradient(60% 50% at 30% 80%,#B9D7D0,transparent 70%),
  linear-gradient(160deg,#DDEBE7,#C3DAD4)}
 .c-photo .grain,.ph .grain{position:absolute;inset:0;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.cap{position:absolute;left:16px;bottom:16px;font:600 12px/1 var(--f);background:rgba(255,255,255,.85);backdrop-filter:blur(6px);padding:8px 12px;border-radius:99px;color:var(--mut)}
+.c-photo img,.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cap{z-index:1;position:absolute;left:16px;bottom:16px;font:600 12px/1 var(--f);background:rgba(255,255,255,.85);backdrop-filter:blur(6px);padding:8px 12px;border-radius:99px;color:var(--mut)}
 .c-hours{grid-column:8/11}
 .c-rate{grid-column:11/13;background:var(--pri);color:#fff;border-color:var(--pri)}
 .c-hours small,.c-rate small{font-size:13px;font-weight:600;color:var(--mut);display:block}
@@ -196,7 +196,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div><div class="acts"><a class="btn" href="#cita">Pedir cita esta semana <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></a><a class="btn2" href="#tratamientos">Ver tratamientos y precios</a></div>
     <p class="micro">Huecos libres esta semana · respuesta en menos de 24 h</p></div>
    </div>
-   <div class="cell c-photo rv d1" role="img" aria-label="Espacio para foto de la sala de tratamiento"><div class="grain"></div><span class="cap">Foto · sala de tratamiento</span></div>
+   <div class="cell c-photo rv d1"><img src="https://images.unsplash.com/photo-1649751361457-01d3a696c7e6?auto=format&fit=crop&w=1000&q=72" alt="Fisioterapeuta valorando la rodilla de un paciente" fetchpriority="high"><span class="cap">Valoración de rodilla</span></div>
    <div class="cell c-hours rv d2"><small>Abierto hoy</small><b>8:00 – 21:00</b><span>Lunes a viernes · sábados 9:00 – 14:00</span></div>
    <div class="cell c-rate rv d3"><small>Google</small><b>4,9</b><span>★★★★★ · ejemplo</span></div>
   </div>
@@ -241,7 +241,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
    <div class="cell rv d1"><h3>Tratamos</h3><p>Terapia manual y ejercicio en la misma sesión, adaptados a cómo respondes.</p></div>
    <div class="cell rv d2"><h3>Te damos el alta</h3><p>Cuando no nos necesitas, te lo decimos. Y te dejamos una rutina para que no vuelva.</p></div>
   </div>
-  <div class="ph rv" role="img" aria-label="Espacio para foto del equipo trabajando"><div class="grain"></div><span class="cap">Foto · ejercicio guiado en sala</span></div>
+  <div class="ph rv"><img src="https://images.unsplash.com/photo-1645005513713-9e2b92a687d3?auto=format&fit=crop&w=1600&q=72" alt="Ejercicio guiado con mancuernas" loading="lazy"><span class="cap">Ejercicio guiado en sala</span></div>
  </div>
 </section>
 
@@ -293,7 +293,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  </div>
 </section>
 </main>
-<footer><div class="wrap"><span>Velarde Fisioterapia · Clínica ficticia</span><span>Web de demostración diseñada por <a href="https://www.juncoestudiosev.es/">Junco Estudio</a></span></div></footer>
+<footer><div class="wrap"><span>Velarde Fisioterapia · Clínica ficticia · Fotos de Unsplash</span><span>Web de demostración diseñada por <a href="https://www.juncoestudiosev.es/">Junco Estudio</a></span></div></footer>
 <a class="btn sticky" href="#cita">Pedir cita</a>
 <script>
 document.documentElement.classList.add('js');
